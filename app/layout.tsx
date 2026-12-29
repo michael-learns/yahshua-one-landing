@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Analytics from "./components/Analytics";
+import BookingSource from "./components/BookingSource";
 import "./globals.css";
+import { PROFILES } from "@/lib/profiles";
 
 const geist = Geist({
   subsets: ["latin", "latin-ext"],
@@ -21,7 +23,7 @@ const PARENT_ORG_ID = "https://www.theabbainitiative.com/#organization";
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "YAHSHUA One — Automated Payroll, BIR Compliance & HR System for Filipino Businesses",
+    default: "YAHSHUA One: Philippine Payroll, HR and BIR Compliance",
     template: "%s | YAHSHUA One",
   },
   description:
@@ -114,6 +116,7 @@ export default function RootLayout({
                   description:
                     "An AI-powered back-office platform for Filipino SMBs, starting with payroll: salary computation, SSS, PhilHealth and Pag-IBIG contributions, withholding tax, payslips, BIR and government files, leave and attendance tracking, and mobile apps for Android and iPhone.",
                   url: BASE_URL,
+                  sameAs: Object.values(PROFILES),
                   applicationCategory: "BusinessApplication",
                   operatingSystem: "Web",
                   offers: {
@@ -165,6 +168,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">
         {children}
+        <BookingSource />
         <Analytics />
       </body>
     </html>
